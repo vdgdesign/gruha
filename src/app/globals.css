@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #f7f3ed;
+  --color-sand: #e8dfd4;
+  --color-terracotta: #c4714a;
+  --color-terracotta-dark: #a85a38;
+  --color-sage: #5c7a6b;
+  --color-sage-dark: #4a6357;
+  --color-charcoal: #2c2825;
+  --color-stone: #6b6560;
+  --color-ink: #1a1816;
+  --font-serif: var(--font-ibm-plex-serif);
+  --font-sans: var(--font-dm-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-terracotta) 25%, transparent);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out forwards;
+}
+
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+.grid-blueprint {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-sage) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-sage) 8%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}

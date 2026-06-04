@@ -13,10 +13,10 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#c4714a",
-          borderRadius: 8,
-          color: "#f7f3ed",
-          fontSize: 20,
+          background: "#0F0E0B",
+          border: "3px solid #F2EDE3",
+          color: "#D4820A",
+          fontSize: 18,
           fontWeight: 600,
         }}
       >

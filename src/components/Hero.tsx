@@ -1,55 +1,66 @@
+import { SpecCallout } from "@/components/ui/SpecCallout";
+
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28">
-      <div className="grid-blueprint absolute inset-0 opacity-40" />
-      <div className="absolute top-20 right-0 h-96 w-96 rounded-full bg-sage/10 blur-3xl" />
-      <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-terracotta/10 blur-3xl" />
+    <section className="texture-grain section-void relative overflow-hidden border-b-[4px] border-linen/15">
+      <div className="grid-blueprint absolute inset-0 opacity-[0.07]" aria-hidden />
+      <div className="grid-blueprint-dots absolute inset-0 opacity-[0.12]" aria-hidden />
 
-      <div className="relative mx-auto max-w-6xl px-6">
-        <p className="animate-fade-up mb-4 inline-flex items-center gap-2 rounded-full border border-sand bg-cream/80 px-4 py-1.5 text-sm font-medium text-sage-dark">
-          <span className="h-1.5 w-1.5 rounded-full bg-terracotta" />
-          గృహ · Home · One source of truth
-        </p>
+      {/* Rotated watermark stamp */}
+      <div
+        className="pointer-events-none absolute -right-[8%] top-[12%] select-none md:-right-[4%] md:top-[8%]"
+        aria-hidden
+      >
+        <span
+          className="watermark-gruha block -rotate-[12deg]"
+          style={{ fontFamily: "var(--font-display)" }}
+        >
+          గృహ
+        </span>
+      </div>
 
-        <h1 className="animate-fade-up animation-delay-100 max-w-4xl font-serif text-4xl leading-[1.1] font-semibold tracking-tight text-ink md:text-6xl lg:text-7xl">
-          The shared operating system for your remodel
-        </h1>
+      <div className="relative mx-auto max-w-7xl px-4 pt-32 pb-16 md:px-8 md:pt-40 md:pb-24">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          {/* Asymmetric main column */}
+          <div className="lg:col-span-7">
+            <p className="label-mono mb-6 text-saffron">
+              <span className="text-linen/40">DWG-001</span>
+              <span className="mx-3 text-linen/20">/</span>
+              గృహ · HOME · SOURCE OF TRUTH
+            </p>
 
-        <p className="animate-fade-up animation-delay-200 mt-6 max-w-2xl text-lg leading-relaxed text-stone md:text-xl">
-          Gruha organizes bills, timelines, and communication between every stakeholder in your
-          construction project — so nothing falls through the cracks.
-        </p>
+            <h1 className="font-display text-[2.75rem] leading-[1.02] font-normal tracking-tight text-linen md:text-6xl lg:text-[4.25rem]">
+              The shared operating system for your remodel
+            </h1>
 
-        <div className="animate-fade-up animation-delay-300 mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-          <a
-            href="#waitlist"
-            className="inline-flex items-center justify-center rounded-full bg-terracotta px-8 py-4 text-base font-semibold text-cream shadow-lg shadow-terracotta/20 transition-all hover:bg-terracotta-dark hover:shadow-terracotta/30"
-          >
-            Get early access
-          </a>
-          <a
-            href="#how-it-works"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-sand bg-cream px-8 py-4 text-base font-semibold text-charcoal transition-colors hover:border-sage/40 hover:bg-sand/50"
-          >
-            See how it works
-            <span aria-hidden>→</span>
-          </a>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-linen/65 md:text-xl">
+              Bills, timelines, and communication between every stakeholder — architect, designer,
+              contractor, homeowner, suppliers — documented with the precision of a working drawing.
+            </p>
+
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-start">
+              <a href="#waitlist" className="btn btn-primary">
+                Request access
+              </a>
+              <a href="#how-it-works" className="btn btn-secondary text-linen">
+                View process →
+              </a>
+            </div>
+          </div>
+
+          {/* Spec callouts — drawing margin */}
+          <div className="flex flex-col justify-end gap-10 border-t-[3px] border-linen/15 pt-10 lg:col-span-5 lg:border-t-0 lg:border-l-[3px] lg:pt-0 lg:pl-10 lg:pt-4">
+            <SpecCallout fig="FIG. A" value="5+" label="Stakeholder roles in sync" />
+            <SpecCallout fig="FIG. B" value="1" label="Timeline everyone trusts" large />
+            <SpecCallout fig="FIG. C" value="0" label="Lost invoices or missed updates" />
+          </div>
         </div>
 
-        <div className="animate-fade-up animation-delay-400 mt-16 grid gap-4 sm:grid-cols-3">
-          {[
-            { value: "5+", label: "Stakeholder roles in sync" },
-            { value: "1", label: "Timeline everyone trusts" },
-            { value: "0", label: "Lost invoices or missed updates" },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-2xl border border-sand bg-cream/60 p-6 backdrop-blur-sm"
-            >
-              <p className="font-serif text-3xl font-semibold text-terracotta">{stat.value}</p>
-              <p className="mt-1 text-sm text-stone">{stat.label}</p>
-            </div>
-          ))}
+        {/* Drawing sheet footer strip */}
+        <div className="label-mono mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-linen/15 pt-4 text-[0.625rem] text-linen/35">
+          <span>GRUHA / REMODEL COORDINATION SYSTEM</span>
+          <span>SCALE: 1:1 · SHEET 01 OF 07</span>
+          <span>REV. 2026</span>
         </div>
       </div>
     </section>

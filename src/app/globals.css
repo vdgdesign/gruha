@@ -1,17 +1,19 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #f7f3ed;
-  --color-sand: #e8dfd4;
-  --color-terracotta: #c4714a;
-  --color-terracotta-dark: #a85a38;
-  --color-sage: #5c7a6b;
-  --color-sage-dark: #4a6357;
-  --color-charcoal: #2c2825;
-  --color-stone: #6b6560;
-  --color-ink: #1a1816;
-  --font-serif: var(--font-ibm-plex-serif);
-  --font-sans: var(--font-dm-sans);
+  --color-void: #0f0e0b;
+  --color-linen: #f2ede3;
+  --color-saffron: #d4820a;
+  --color-saffron-dim: #a66308;
+  --color-ink: #0f0e0b;
+  --color-ink-muted: #5c5850;
+  --color-ink-faint: #8a8478;
+  --color-rule: #0f0e0b;
+  --color-rule-on-dark: #f2ede3;
+  --font-display: var(--font-dm-serif);
+  --font-mono: var(--font-jetbrains);
+  --font-family-display: var(--font-dm-serif), Georgia, serif;
+  --font-family-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
@@ -19,46 +21,234 @@ html {
 }
 
 body {
-  background-color: var(--color-cream);
-  color: var(--color-charcoal);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  background-color: var(--color-void);
+  color: var(--color-linen);
+  font-family: var(--font-display), Georgia, serif;
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--color-terracotta) 25%, transparent);
+  background-color: var(--color-saffron);
+  color: var(--color-void);
 }
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* —— Texture —— */
+.texture-grain {
+  position: relative;
 }
 
-.animate-fade-up {
-  animation: fade-up 0.7s ease-out forwards;
+.texture-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
-.animation-delay-100 {
-  animation-delay: 100ms;
-}
-.animation-delay-200 {
-  animation-delay: 200ms;
-}
-.animation-delay-300 {
-  animation-delay: 300ms;
-}
-.animation-delay-400 {
-  animation-delay: 400ms;
-}
-
+/* —— Blueprint overlays —— */
 .grid-blueprint {
   background-image:
-    linear-gradient(color-mix(in srgb, var(--color-sage) 8%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--color-sage) 8%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-saffron) 12%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-saffron) 12%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
+}
+
+.grid-blueprint-dots {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-linen) 18%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+/* —— Rules —— */
+.rule-thick {
+  height: 4px;
+  background: var(--color-rule);
+}
+
+.rule-thick-on-dark {
+  height: 4px;
+  background: var(--color-rule-on-dark);
+}
+
+.rule-hairline {
+  height: 1px;
+  background: color-mix(in srgb, var(--color-ink) 20%, transparent);
+}
+
+.section-linen {
+  background-color: var(--color-linen);
+  color: var(--color-ink);
+}
+
+.section-void {
+  background-color: var(--color-void);
+  color: var(--color-linen);
+}
+
+/* —— Typography utilities —— */
+.label-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* —— Mechanical buttons —— */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 3px solid currentColor;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.12s ease;
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none !important;
+}
+
+.btn-primary {
+  background: var(--color-saffron);
+  color: var(--color-void);
+  border-color: var(--color-void);
+  box-shadow: 4px 4px 0 var(--color-void);
+}
+
+.btn-primary:hover {
+  background: var(--color-linen);
+  box-shadow: 6px 6px 0 var(--color-void);
+  transform: translate(-1px, -1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: inherit;
+  box-shadow: 4px 4px 0 currentColor;
+}
+
+.btn-secondary:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  box-shadow: 6px 6px 0 currentColor;
+  transform: translate(-1px, -1px);
+}
+
+.btn-primary-on-linen {
+  background: var(--color-void);
+  color: var(--color-linen);
+  border-color: var(--color-void);
+  box-shadow: 4px 4px 0 var(--color-saffron);
+}
+
+.btn-primary-on-linen:hover {
+  background: var(--color-saffron);
+  color: var(--color-void);
+  box-shadow: 6px 6px 0 var(--color-void);
+  transform: translate(-1px, -1px);
+}
+
+/* —— Spec callouts (drawing annotations) —— */
+.spec-callout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.spec-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.spec-circle-lg {
+  width: 7rem;
+  height: 7rem;
+  font-size: 2.25rem;
+}
+
+.spec-leader {
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* —— Watermark stamp —— */
+.watermark-gruha {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(12rem, 28vw, 22rem);
+  font-weight: 600;
+  line-height: 0.85;
+  color: color-mix(in srgb, var(--color-linen) 6%, transparent);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* —— Card / panel (sharp, no radius) —— */
+.panel {
+  border: 2px solid currentColor;
+  background: transparent;
+}
+
+.panel-filled-linen {
+  border: 2px solid var(--color-void);
+  background: var(--color-linen);
+  color: var(--color-ink);
+}
+
+.panel-filled-void {
+  border: 2px solid color-mix(in srgb, var(--color-linen) 25%, transparent);
+  background: color-mix(in srgb, var(--color-linen) 4%, transparent);
+}
+
+/* —— Form fields —— */
+.field {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+
+.field:focus {
+  box-shadow: 4px 4px 0 var(--color-saffron);
+}
+
+.field::placeholder {
+  opacity: 0.45;
 }
